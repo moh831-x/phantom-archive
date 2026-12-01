@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Phantom Archive: rediscover vanished websites through the Internet Archive Wayback Machine.">
+  <title>Phantom Archive</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Phantom Archive</h1>
+    <p class="tagline">Give vanished websites one more night.</p>
+  </header>
+
+  <main>
+    <div class="container">
+      <form id="search-form" novalidate>
+        <label for="url-input">Enter a URL or domain</label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="url-input"
+            name="url"
+            placeholder="example.com"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            aria-describedby="error-msg"
+          >
+          <button type="submit" class="btn-primary">Tune the archive</button>
+        </div>
+        <button type="button" id="demo-btn" class="btn-ghost">Demo: geocities.com</button>
+      </form>
+
+      <div id="error-msg" role="alert" class="error-msg hidden"></div>
+
+      <div id="loading" aria-live="polite" aria-label="Searching the archive" class="loading hidden">
+        <span class="loading-dot">◈</span> Scanning the archive…
+      </div>
+
+      <section id="results" class="hidden" aria-label="Search results">
+        <div id="results-summary" class="results-summary"></div>
+        <div id="year-histogram" class="year-histogram"></div>
+        <ul id="capture-list" class="capture-list"></ul>
+      </section>
+
+      <div id="no-results" class="state-msg hidden">
+        <p>No archived captures found for this URL.</p>
+        <p class="state-hint">Try a different URL, a parent domain, or check the <a href="https://web.archive.org" target="_blank" rel="noopener noreferrer">Wayback Machine</a> directly.</p>
+      </div>
+
+      <div id="api-error" class="state-msg state-error hidden">
+        <p id="api-error-msg"></p>
+        <button type="button" id="retry-btn" class="btn-ghost">Try again</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Captures provided by the <a href="https://archive.org" target="_blank" rel="noopener noreferrer">Internet Archive</a>. Phantom Archive does not host archived pages.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
