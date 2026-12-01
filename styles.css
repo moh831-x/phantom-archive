@@ -1,0 +1,349 @@
+/* =============================================
+   Phantom Archive — Night-shift archive-desk
+   ============================================= */
+
+/* Custom properties */
+:root {
+  --ink: #0d1117;
+  --phosphor: #e8b84b;
+  --paper: #f0ead2;
+  --dim: #6b7280;
+  --error: #e05252;
+  --signal: #f5cc6a;
+  --card: #161b22;
+  --border: #2a2f3a;
+}
+
+/* Reset / base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Courier New', Courier, monospace;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Utility */
+.hidden { display: none !important; }
+
+/* Global links */
+a {
+  color: var(--phosphor);
+}
+a:hover {
+  color: var(--signal);
+}
+
+/* Focus styles */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--phosphor);
+  outline-offset: 2px;
+}
+
+/* =============================================
+   Header
+   ============================================= */
+header {
+  padding: 2rem 1rem 1rem;
+  text-align: center;
+}
+
+header h1 {
+  color: var(--phosphor);
+  font-size: 2.2rem;
+  letter-spacing: 0.1em;
+  font-weight: normal;
+}
+
+.tagline {
+  color: var(--dim);
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+/* =============================================
+   Main / container
+   ============================================= */
+main {
+  padding: 1.5rem 1rem 3rem;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* =============================================
+   Search form
+   ============================================= */
+#search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#search-form label {
+  color: var(--dim);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+#url-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--card);
+  color: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.6rem 0.8rem;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+#url-input:focus {
+  border-color: var(--phosphor);
+  box-shadow: 0 0 0 2px rgba(232, 184, 75, 0.25);
+}
+
+.btn-primary {
+  background: transparent;
+  color: var(--phosphor);
+  border: 1px solid var(--phosphor);
+  border-radius: 4px;
+  padding: 0.6rem 1.2rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-primary:hover {
+  color: var(--signal);
+  border-color: var(--signal);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--dim);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.4rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  align-self: flex-start;
+}
+
+.btn-ghost:hover {
+  color: var(--phosphor);
+  border-color: var(--phosphor);
+}
+
+/* =============================================
+   Error message
+   ============================================= */
+.error-msg {
+  color: var(--error);
+  font-size: 0.875rem;
+  padding: 0.4rem 0;
+}
+
+/* =============================================
+   Loading state
+   ============================================= */
+.loading {
+  color: var(--phosphor);
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.loading-dot {
+  display: inline-block;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-dot { animation: none; }
+}
+
+/* =============================================
+   Results summary
+   ============================================= */
+.results-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 1rem 0 0.75rem;
+  color: var(--dim);
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.results-summary strong {
+  color: var(--phosphor);
+}
+
+/* =============================================
+   Year histogram
+   ============================================= */
+.year-histogram {
+  margin-bottom: 1.5rem;
+}
+
+.histogram-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.histogram-label {
+  color: var(--dim);
+  width: 2.8rem;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.histogram-bar-wrap {
+  flex: 1;
+  background: var(--border);
+  border-radius: 2px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.histogram-bar {
+  height: 100%;
+  background: var(--phosphor);
+  border-radius: 2px;
+  min-width: 2px;
+}
+
+.histogram-count {
+  color: var(--dim);
+  width: 2.5rem;
+  font-size: 0.75rem;
+}
+
+/* =============================================
+   Capture list
+   ============================================= */
+.capture-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.capture-list li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: border-color 0.1s;
+}
+
+.capture-list li:hover {
+  border-color: var(--dim);
+}
+
+.capture-link {
+  color: var(--phosphor);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.capture-link:hover {
+  color: var(--signal);
+  text-decoration: underline;
+}
+
+.capture-status {
+  color: var(--dim);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* =============================================
+   State messages (no-results, api-error)
+   ============================================= */
+.state-msg {
+  padding: 2rem 0;
+  text-align: center;
+  color: var(--dim);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.state-hint {
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.state-error {
+  color: var(--dim);
+}
+
+.state-msg a {
+  color: var(--phosphor);
+}
+
+/* =============================================
+   Footer
+   ============================================= */
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: var(--dim);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+footer a {
+  color: var(--phosphor);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* =============================================
+   Responsive — narrow mobile
+   ============================================= */
+@media (max-width: 480px) {
+  h1 { font-size: 1.6rem; }
+  .input-row { flex-direction: column; }
+  .btn-primary { width: 100%; }
+  .results-summary { flex-direction: column; gap: 0.25rem; }
+}
