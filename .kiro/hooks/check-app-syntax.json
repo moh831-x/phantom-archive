@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check app JavaScript syntax after save",
+      "description": "Run the documented dependency-free syntax check whenever the browser app module changes.",
+      "trigger": "FileSave",
+      "matcher": "(^|/)app\\.js$",
+      "action": {
+        "type": "command",
+        "command": "node --check app.js"
+      },
+      "timeout": 10
+    }
+  ]
+}
